@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arthagyan — India Finance Mastery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --gold: #F5A623;
+    --deep: #0A0F1E;
+    --surface: #111827;
+    --card: #1A2235;
+    --border: #2A3A55;
+    --text: #E8EEF8;
+    --muted: #7A8FAD;
+    --green: #22C55E;
+    --red: #EF4444;
+    --blue: #3B82F6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 30%, #1a2a4a 0%, var(--deep) 70%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 40px,
+      rgba(255,107,0,0.03) 40px, rgba(255,107,0,0.03) 41px
+    ),
+    repeating-linear-gradient(
+      90deg, transparent, transparent 40px,
+      rgba(255,107,0,0.03) 40px, rgba(255,107,0,0.03) 41px
+    );
+    animation: gridMove 20s linear infinite;
+  }
+
+  @keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(41px, 41px); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,107,0,0.15);
+    border: 1px solid rgba(255,107,0,0.4);
+    border-radius: 50px;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 .accent { color: var(--saffron); }
+
+  .hero-sub {
+    max-width: 600px;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin: 1.5rem auto 2.5rem;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: #e05a00; transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  /* TICKER */
+  .ticker-wrap {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    padding: 0.6rem 0;
+  }
+
+  .ticker {
+    display: flex;
+    gap: 3rem;
+    animation: tickerScroll 30s linear infinite;
+    width: max-content;
+  }
+
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .ticker-item .name { color: var(--muted); }
+  .ticker-item .val { color: var(--text); font-weight: 500; }
+  .ticker-item .chg.up { color: var(--green); }
+  .ticker-item .chg.dn { color: var(--red); }
+
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PROGRESS */
+  .progress-section {
+    padding: 3rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--saffron);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub { color: var(--muted); font-size: 0.95rem; }
+
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .path-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .path-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: 16px 16px 0 0;
+    transition: all 0.25s;
+  }
+
+  .path-card.eco::before { background: var(--saffron); }
+  .path-card.stock::before { background: var(--green); }
+  .path-card.mf::before { background: var(--blue); }
+
+  .path-card:hover {
+    border-color: rgba(255,107,0,0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  }
+
+  .path-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .eco .path-icon { background: rgba(255,107,0,0.15); }
+  .stock .path-icon { background: rgba(34,197,94,0.15); }
+  .mf .path-icon { background: rgba(59,130,246,0.15); }
+
+  .path-title { font-weight: 700; font-size: 1.05rem; margin-bottom: 0.4rem; }
+  .path-desc { color: var(--muted); font-size: 0.85rem; line-height: 1.5; margin-bottom: 1rem; }
+  
+  .path-progress { height: 4px; background: var(--border); border-radius: 99px; margin-bottom: 0.4rem; }
+  .path-bar { height: 100%; border-radius: 99px; }
+  .eco .path-bar { background: var(--saffron); width: 0%; transition: width 1.5s ease; }
+  .stock .path-bar { background: var(--green); width: 0%; transition: width 1.5s ease; }
+  .mf .path-bar { background: var(--blue); width: 0%; transition: width 1.5s ease; }
+
+  .path-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); }
+
+  /* MAIN CONTENT */
+  .content-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 2rem 4rem;
+  }
+
+  /* MODULE */
+  .module {
+    margin-bottom: 3rem;
+    display: none;
+  }
+
+  .module.active { display: block; animation: fadeUp 0.4s ease; }
+
+  .module-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .module-icon {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .module-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; }
+  .module-desc { color: var(--muted); font-size: 0.9rem; margin-top: 0.2rem; }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    padding: 0.4rem 0;
+    background: none;
+    border: none;
+    transition: color 0.2s;
+  }
+  .back-btn:hover { color: var(--saffron); }
+
+  /* LESSONS */
+  .lessons-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .lesson-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .lesson-card:hover {
+    border-color: rgba(255,107,0,0.4);
+    background: rgba(255,107,0,0.05);
+  }
+
+  .lesson-card.done { border-color: rgba(34,197,94,0.3); }
+  .lesson-card.done .lesson-num { background: var(--green); color: white; }
+
+  .lesson-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .lesson-info { flex: 1; }
+  .lesson-title { font-weight: 600; font-size: 0.95rem; }
+  .lesson-meta { color: var(--muted); font-size: 0.8rem; margin-top: 0.15rem; }
+  .lesson-tags { display: flex; gap: 0.4rem; margin-top: 0.4rem; flex-wrap: wrap; }
+  .tag {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+  .lesson-arrow { color: var(--muted); font-size: 1.1rem; }
+
+  /* LESSON CONTENT */
+  .lesson-view { display: none; animation: fadeUp 0.4s ease; }
+  .lesson-view.active { display: block; }
+
+  .lesson-content {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .lesson-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  .lesson-content h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 1.5rem 0 0.5rem;
+    color: var(--gold);
+  }
+
+  .lesson-content p {
+    color: #B0BEC5;
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .lesson-content ul {
+    list-style: none;
+    margin-bottom: 1rem;
+  }
+
+  .lesson-content ul li {
+    padding: 0.4rem 0;
+    color: #B0BEC5;
+    font-size: 0.95rem;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+
+  .lesson-content ul li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--saffron);
+  }
+
+  .highlight-box {
+    background: rgba(255,107,0,0.08);
+    border-left: 3px solid var(--saffron);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .highlight-box p { margin: 0; font-size: 0.9rem; }
+  .highlight-box strong { color: var(--gold); }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-box .val {
+    font-family: 'DM Mono', monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .stat-box .lbl {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+  }
+
+  /* QUIZ */
+  .quiz-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .quiz-q {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .quiz-opts { display: flex; flex-direction: column; gap: 0.7rem; }
+
+  .quiz-opt {
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+  }
+
+  .quiz-opt:hover { border-color: var(--saffron); background: rgba(255,107,0,0.07); }
+  .quiz-opt.correct { border-color: var(--green); background: rgba(34,197,94,0.1); color: var(--green); }
+  .quiz-opt.wrong { border-color: var(--red); background: rgba(239,68,68,0.1); color: var(--red); }
+
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(34,197,94,0.12); color: var(--green); }
+  .quiz-feedback.fail { background: rgba(239,68,68,0.12); color: var(--red); }
+
+  /* CHART DEMO */
+  .chart-demo {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+  }
+
+  .chart-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+  .bar-chart { display: flex; align-items: flex-end; gap: 0.5rem; height: 120px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; }
+  .bar {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    transition: height 1.5s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .bar-lbl { font-size: 0.65rem; color: var(--muted); text-align: center; }
+  .bar-val { font-size: 0.65rem; font-family: 'DM Mono', monospace; color: var(--gold); }
+
+  /* NAV */
+  .lesson-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .lesson-nav button {
+    flex: 1;
+    padding: 0.85rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-next {
+    background: var(--saffron);
+    color: white;
+    border: none;
+  }
+  .btn-next:hover { background: #e05a00; }
+
+  .btn-prev-lesson {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .btn-prev-lesson:hover { color: var(--text); border-color: var(--muted); }
+
+  /* GLOSSARY */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .gloss-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+  }
+
+  .gloss-term { font-weight: 700; font-size: 0.95rem; color: var(--gold); }
+  .gloss-def { color: var(--muted); font-size: 0.82rem; line-height: 1.5; margin-top: 0.3rem; }
+
+  /* TABS */
+  .module-tabs {
+    display: flex;
+    gap: 0.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 0.4rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .mtab {
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: none;
+    border: none;
+    color: var(--muted);
+  }
+
+  .mtab.active {
+    background: var(--saffron);
+    color: white;
+  }
+
+  /* KEYFRAME */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .path-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .lesson-content { padding: 1.2rem; }
+  }
+
+  .done-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: rgba(34,197,94,0.12);
+    border: 1px solid rgba(34,197,94,0.3);
+    color: var(--green);
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 99px;
+  }
+
+  .module-tabs-sub {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .stab {
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+
+  .stab.active { border-color: var(--saffron); color: var(--saffron); }
+
+  .progress-bar-main {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    margin: 1rem 0 0.4rem;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--saffron), var(--gold));
+    transition: width 0.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">🇮🇳 Complete Finance Education</div>
+  <h1>Learn <span class="accent">India's</span><br>Financial World</h1>
+  <p class="hero-sub">From the basics of the Indian economy all the way to stock markets and mutual funds — your complete beginner-to-investor journey, in one place.</p>
+  <div class="hero-cta">
+    <button class="btn-primary" onclick="startLearning()">Start Learning →</button>
+    <button class="btn-ghost" onclick="scrollToPath()">View Full Curriculum</button>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker" id="ticker">
+    <span class="ticker-item"><span class="name">SENSEX</span><span class="val">82,140</span><span class="chg up">▲ 1.2%</span></span>
+    <span class="ticker-item"><span class="name">NIFTY 50</span><span class="val">24,950</span><span class="chg up">▲ 0.9%</span></span>
+    <span class="ticker-item"><span class="name">GDP Growth</span><span class="val">6.8%</span><span class="chg up">▲ YoY</span></span>
+    <span class="ticker-item"><span class="name">INR/USD</span><span class="val">83.4</span><span class="chg dn">▼ 0.1%</span></span>
+    <span class="ticker-item"><span class="name">Inflation (CPI)</span><span class="val">4.83%</span><span class="chg dn">▼ MoM</span></span>
+    <span class="ticker-item"><span class="name">Repo Rate</span><span class="val">6.50%</span><span class="chg">— RBI</span></span>
+    <span class="ticker-item"><span class="name">NIFTY BANK</span><span class="val">52,890</span><span class="chg up">▲ 0.6%</span></span>
+    <span class="ticker-item"><span class="name">Gold</span><span class="val">₹72,400/10g</span><span class="chg up">▲ 0.3%</span></span>
+    <span class="ticker-item"><span class="name">SENSEX</span><span class="val">82,140</span><span class="chg up">▲ 1.2%</span></span>
+    <span class="ticker-item"><span class="name">NIFTY 50</span><span class="val">24,950</span><span class="chg up">▲ 0.9%</span></span>
+    <span class="ticker-item"><span class="name">GDP Growth</span><span class="val">6.8%</span><span class="chg up">▲ YoY</span></span>
+    <span class="ticker-item"><span class="name">INR/USD</span><span class="val">83.4</span><span class="chg dn">▼ 0.1%</span></span>
+    <span class="ticker-item"><span class="name">Inflation (CPI)</span><span class="val">4.83%</span><span class="chg dn">▼ MoM</span></span>
+    <span class="ticker-item"><span class="name">Repo Rate</span><span class="val">6.50%</span><span class="chg">— RBI</span></span>
+  </div>
+</div>
+
+<!-- LEARNING PATH -->
+<section class="progress-section" id="pathSection">
+  <div class="section-label">Your Learning Path</div>
+  <div class="section-title">Three Pillars of Financial Knowledge</div>
+  <p class="section-sub">Master each module in order, or jump to any topic you're curious about.</p>
+
+  <div class="path-grid">
+    <div class="path-card eco" onclick="openModule('eco')">
+      <div class="path-icon">🏛️</div>
+      <div class="path-title">Indian Economy</div>
+      <div class="path-desc">GDP, inflation, RBI, monetary policy, sectors, budget — the big picture of how India's economy works.</div>
+      <div class="path-progress"><div class="path-bar eco-bar"></div></div>
+      <div class="path-meta">
+        <span id="eco-progress-text">0 / 5 lessons</span>
+        <span style="color:var(--saffron)">Start →</span>
+      </div>
+    </div>
+
+    <div class="path-card stock" onclick="openModule('stock')">
+      <div class="path-icon">📈</div>
+      <div class="path-title">Stock Market</div>
+      <div class="path-desc">BSE, NSE, SEBI, how shares work, IPOs, indices, trading basics, and how to read a company.</div>
+      <div class="path-progress"><div class="path-bar stock-bar"></div></div>
+      <div class="path-meta">
+        <span id="stock-progress-text">0 / 5 lessons</span>
+        <span style="color:var(--green)">Start →</span>
+      </div>
+    </div>
+
+    <div class="path-card mf" onclick="openModule('mf')">
+      <div class="path-icon">💼</div>
+      <div class="path-title">Mutual Funds</div>
+      <div class="path-desc">What MFs are, types, SIP vs lumpsum, NAV, expense ratio, how to pick a fund, and tax rules.</div>
+      <div class="path-progress"><div class="path-bar mf-bar"></div></div>
+      <div class="path-meta">
+        <span id="mf-progress-text">0 / 5 lessons</span>
+        <span style="color:var(--blue)">Start →</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTENT AREA -->
+<div class="content-wrap">
+
+  <!-- ECO MODULE -->
+  <div class="module" id="mod-eco">
+    <button class="back-btn" onclick="closeModule()">← Back to Overview</button>
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(255,107,0,0.15)">🏛️</div>
+      <div>
+        <div class="module-title">Indian Economy</div>
+        <div class="module-desc">Understand the foundations that drive India's financial world</div>
+      </div>
+    </div>
+
+    <div id="eco-lessons" class="lessons-list">
+      <div class="lesson-card" id="eco-l1" onclick="openLesson('eco',1)">
+        <div class="lesson-num">01</div>
+        <div class="lesson-info">
+          <div class="lesson-title">What is GDP & Why It Matters</div>
+          <div class="lesson-meta">Beginner · ~8 min read</div>
+          <div class="lesson-tags"><span class="tag">GDP</span><span class="tag">Growth</span><span class="tag">Economy</span></div>
+        </div>
+        <div class="lesson-arrow">›</div>
+      </div>
+      <div class="lesson-card" id="eco-l2" onclick="openLesson('eco',2)">
+        <div class="lesson-num">02</div>
+        <div class="lesson-info">
+          <div class="lesson-title">Inflation & RBI's Role</div>
+          <div class="lesson-meta">Beginner · ~7 min read</div>
+          <div class="lesson-tags"><span class="tag">Inflation</span><span class="tag">RBI</span><span class="tag">Repo Rate</span></div>
+        </div>
+        <div class="lesson-arrow">›</div>
+      </div>
+      <div class="lesson-card" id="eco-l3" onclick="openLesson('eco',3)">
+        <div class="lesson-num">03</div>
+        <div class="lesson-info">
+          <div class="lesson-title">India's Economic Sectors</div>
+          <div class="lesson-meta">Beginner · ~6 min read</div>
+          <div class="lesson-tags"><span class="tag">Agriculture</span><span class="tag">IT</span><span class="tag">Services</span></div>
+        </div>
+        <div class="lesson-arrow">›</div>
+      </div>
+      <div class="lesson-card" id="eco-l4" onclick="openLesson('eco',4)">
+        <div class="lesson-num">04</div>
+        <div class="lesson-info">
+          <div class="lesson-title">Union Budget Explained</div>
+          <div class="lesson-meta">Intermediate · ~9 min read</div>
+          <div class="lesson-tags"><span class="tag">Budget</span><span class="tag">Fiscal Policy</span><span class="tag">Taxes</span></div>
+        </div>
+        <div class="lesson-arrow">›</div>
+      </div>
+      <div class="lesson-card" id="eco-l5" onclick="openLesson('eco',5)">
+        <div class="lesson-num">05</div>
+        <div class="lesson-info">
+          <div class="lesson-title">Rupee, Trade & Current Account</div>
+          <div class="lesson-meta">Intermediate · ~8 min read</div>
+          <div class="lesson-tags"><span class="tag">INR</span><span class="tag">Forex</span><span class="tag">Trade</span></div>
+        </div>
+        <div class="lesson-arrow">›</div>
+      </div>
+    </div>
+
+    <!-- ECO LESSON VIEWS -->
+    <div class="lesson-view" id="eco-lesson-1">
+      <button class="back-btn" onclick="closelesson('eco')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>What is GDP & Why It Matters</h2>
+        <p><strong>Gross Domestic Product (GDP)</strong> is the total monetary value of all finished goods and services produced within a country in a specific time period. Think of it as India's "report card" for economic health.</p>
+
+        <h3>India's GDP in Numbers</h3>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">$3.7T</div><div class="lbl">GDP (2024)</div></div>
+          <div class="stat-box"><div class="val">5th</div><div class="lbl">Largest Economy</div></div>
+          <div class="stat-box"><div class="val">6.8%</div><div class="lbl">Growth Rate</div></div>
+          <div class="stat-box"><div class="val">$2,600</div><div class="lbl">Per Capita GDP</div></div>
+        </div>
+
+        <h3>How is GDP Calculated?</h3>
+        <p>GDP = Consumption (C) + Investment (I) + Government Spending (G) + Net Exports (X-M)</p>
+        <ul>
+          <li><strong>Consumption</strong> — What households spend (food, clothing, services)</li>
+          <li><strong>Investment</strong> — Businesses buying machinery, buildings, tech</li>
+          <li><strong>Government Spending</strong> — Roads, defence, hospitals, schools</li>
+          <li><strong>Net Exports</strong> — Exports minus imports (India usually runs a deficit)</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p>💡 <strong>Key Insight:</strong> India's GDP growth of ~7% makes it the <strong>fastest-growing major economy</strong> in the world. China grows at ~5%, the USA at ~2.5%, and the EU at ~1%. This is why India is called a "bright spot" in global finance.</p>
+        </div>
+
+        <h3>GDP vs GNP vs GNI</h3>
+        <ul>
+          <li><strong>GDP</strong> — Value produced <em>within India's borders</em> (even by foreign companies)</li>
+          <li><strong>GNP</strong> — Value produced by <em>Indian residents</em> anywhere in the world</li>
+          <li><strong>GNI</strong> — Similar to GNP, used by World Bank for country comparisons</li>
+        </ul>
+
+        <h3>Why Does GDP Matter for Investors?</h3>
+        <p>When GDP grows, companies earn more, hire more people, and pay more taxes. This generally lifts stock prices. The Sensex and GDP have a strong historical correlation — when India grows, the markets tend to grow with it.</p>
+
+        <div class="chart-demo">
+          <div class="chart-title">India GDP Growth Rate — Last 6 Years</div>
+          <div class="bar-chart" id="gdp-chart">
+            <div class="bar-wrap"><div class="bar" style="background:#FF6B00;height:0" data-h="70%"></div><div class="bar-val">7.0%</div><div class="bar-lbl">FY19</div></div>
+            <div class="bar-wrap"><div class="bar" style="background:#FF6B00;height:0" data-h="40%"></div><div class="bar-val">4.0%</div><div class="bar-lbl">FY20</div></div>
+            <div class="bar-wrap"><div class="bar" style="background:#EF4444;height:0" data-h="73%"></div><div class="bar-val">-7.3%</div><div class="bar-lbl">FY21</div></div>
+            <div class="bar-wrap"><div class="bar" style="background:#22C55E;height:0" data-h:"100%"></div><div class="bar-val">8.7%</div><div class="bar-lbl">FY22</div></div>
+            <div class="bar-wrap"><div class="bar" style="background:#FF6B00;height:0" data-h="72%"></div><div class="bar-val">7.2%</div><div class="bar-lbl">FY23</div></div>
+            <div class="bar-wrap"><div class="bar" style="background:#FF6B00;height:0" data-h="68%"></div><div class="bar-val">6.8%</div><div class="bar-lbl">FY24</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">Which component of GDP represents what Indian households spend on goods and services?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Investment (I)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Consumption (C)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Net Exports (X-M)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Government Spending (G)</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Consumption (C) is the largest component of GDP, representing household spending on daily needs, services, and discretionary items.</div>
+        <div class="quiz-feedback fail">✗ Not quite. Consumption (C) is the correct answer — it represents what households spend on goods and services, and is the largest component of GDP.</div>
+      </div>
+
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('eco')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('eco',1)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="eco-lesson-2">
+      <button class="back-btn" onclick="closelesson('eco')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Inflation & RBI's Role</h2>
+        <p><strong>Inflation</strong> is the rate at which the general price level of goods and services rises, and purchasing power of money falls. If inflation is 6%, something that cost ₹100 last year now costs ₹106.</p>
+
+        <h3>Types of Inflation India Tracks</h3>
+        <ul>
+          <li><strong>CPI (Consumer Price Index)</strong> — Tracks prices of goods an average household buys. This is the RBI's main target (4% ±2%).</li>
+          <li><strong>WPI (Wholesale Price Index)</strong> — Tracks wholesale prices; a leading indicator of future retail inflation.</li>
+          <li><strong>Core Inflation</strong> — CPI minus food and fuel (more stable, better for policy decisions).</li>
+        </ul>
+
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">4%</div><div class="lbl">RBI's CPI Target</div></div>
+          <div class="stat-box"><div class="val">4.83%</div><div class="lbl">Current CPI</div></div>
+          <div class="stat-box"><div class="val">6.50%</div><div class="lbl">Repo Rate</div></div>
+          <div class="stat-box"><div class="val">3.35%</div><div class="lbl">Reverse Repo</div></div>
+        </div>
+
+        <h3>The Reserve Bank of India (RBI)</h3>
+        <p>The RBI is India's central bank, established in 1935. Its primary job is to maintain price stability while supporting economic growth. It's like the government of all banks — it controls the flow of money in India.</p>
+
+        <div class="highlight-box">
+          <p>🏦 <strong>Repo Rate:</strong> The interest rate at which the RBI lends money to commercial banks. When RBI raises repo rate → banks pay more to borrow → they charge customers more → people borrow less → spending falls → inflation cools.</p>
+        </div>
+
+        <h3>How Inflation Affects Your Investments</h3>
+        <ul>
+          <li><strong>FD returns below inflation</strong> = your money loses real value (e.g., 6.5% FD vs 7% inflation = -0.5% real return)</li>
+          <li><strong>Stocks</strong> — Companies can raise prices, so equity generally beats inflation over long terms</li>
+          <li><strong>Gold</strong> — Traditional inflation hedge; Indians buy gold to protect savings</li>
+          <li><strong>Real Estate</strong> — Property prices tend to rise with inflation</li>
+          <li><strong>Bonds</strong> — Fixed-income suffers in high inflation as real yield shrinks</li>
+        </ul>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">When the RBI raises the Repo Rate, what is the most direct effect?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">The stock market always rises</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Borrowing becomes more expensive for banks and customers</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">The rupee automatically weakens</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Inflation immediately falls to 4%</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! A higher repo rate increases the cost of borrowing — banks pay more to RBI, pass it on to customers, people borrow and spend less, reducing inflationary pressure.</div>
+        <div class="quiz-feedback fail">✗ The repo rate hike makes borrowing more expensive. Banks borrow from RBI at a higher rate and pass this cost to customers, cooling demand and eventually inflation.</div>
+      </div>
+
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('eco')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('eco',2)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="eco-lesson-3">
+      <button class="back-btn" onclick="closelesson('eco')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>India's Economic Sectors</h2>
+        <p>India's economy is divided into three broad sectors. Understanding which sector drives growth helps you identify which industries — and stocks — might do well.</p>
+
+        <h3>Primary Sector — Agriculture & Mining</h3>
+        <p>Contributes ~18% to GDP but employs ~45% of the workforce. India is the world's largest producer of milk, spices, and pulses.</p>
+        <ul>
+          <li>Key crops: Rice, wheat, cotton, sugarcane</li>
+          <li>Related stocks: UPL, Rallis India, Coromandel International</li>
+          <li>Key risk: Monsoon dependency — bad monsoon = inflation in food prices</li>
+        </ul>
+
+        <h3>Secondary Sector — Manufacturing & Industry</h3>
+        <p>Contributes ~26% to GDP. Government's Make in India initiative aims to boost this to 25% of GDP.</p>
+        <ul>
+          <li>Key industries: Automobiles, steel, pharmaceuticals, textiles</li>
+          <li>Related stocks: Tata Motors, JSW Steel, Sun Pharma, Maruti Suzuki</li>
+          <li>PLI (Production Linked Incentive) scheme boosts electronics, batteries, semiconductors</li>
+        </ul>
+
+        <h3>Tertiary Sector — Services</h3>
+        <p>The engine of India's growth — contributes ~56% to GDP. India is the world's back-office.</p>
+        <ul>
+          <li>IT/BPO: TCS, Infosys, Wipro earn in dollars, benefiting from a weak rupee</li>
+          <li>Banking & Finance: HDFC Bank, ICICI Bank, SBI</li>
+          <li>Retail & E-commerce: Reliance Retail, DMart (Avenue Supermarts)</li>
+        </ul>
+
+        <div class="highlight-box">
+          <p>📊 <strong>Investor Insight:</strong> When the economy grows, <strong>cyclical sectors</strong> (auto, real estate, metals) outperform. During slowdowns, <strong>defensive sectors</strong> (FMCG, pharma, IT) hold up better. Learning to rotate across sectors is a key investing skill.</p>
+        </div>
+      </div>
+
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">Which sector contributes the most to India's GDP?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Agriculture (Primary Sector)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Manufacturing (Secondary Sector)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Services (Tertiary Sector)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Mining & Minerals</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Services contribute ~56% to India's GDP, led by IT, banking, telecom, and retail.</div>
+        <div class="quiz-feedback fail">✗ Services (Tertiary Sector) is the correct answer — it contributes ~56% of India's GDP, far ahead of manufacturing and agriculture.</div>
+      </div>
+
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('eco')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('eco',3)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="eco-lesson-4">
+      <button class="back-btn" onclick="closelesson('eco')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Union Budget Explained</h2>
+        <p>The Union Budget, presented every year on 1 February by the Finance Minister, is the government's annual financial statement — what it plans to earn and spend.</p>
+        <h3>Key Budget Terms</h3>
+        <ul>
+          <li><strong>Revenue Receipts</strong> — Taxes (income tax, GST, corporate tax) + non-tax (dividends from PSUs)</li>
+          <li><strong>Capital Receipts</strong> — Loans from market + disinvestment proceeds</li>
+          <li><strong>Revenue Expenditure</strong> — Salaries, subsidies, interest payments (recurring)</li>
+          <li><strong>Capital Expenditure (Capex)</strong> — Infrastructure, roads, railways (one-time, asset-creating)</li>
+          <li><strong>Fiscal Deficit</strong> — Gap between total expenditure and total receipts (target: 4.5% of GDP)</li>
+        </ul>
+        <div class="highlight-box">
+          <p>📢 <strong>Budget Day Impact:</strong> When the government raises Capex (roads, railways), stocks in infrastructure, cement, and steel sectors typically rally. Higher income tax slabs or lower STT (Securities Transaction Tax) directly impacts market participants.</p>
+        </div>
+        <h3>GST — The Tax that Changed India</h3>
+        <p>Goods & Services Tax, introduced in 2017, replaced 17 different taxes with one unified tax. Revenue has grown from ₹8L crore to over ₹20L crore annually — a massive positive for government finances.</p>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">What does "Fiscal Deficit" mean?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Difference between imports and exports</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Gap between government's total spending and total income</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Total foreign debt of India</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Difference between WPI and CPI inflation</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Fiscal deficit = Total Expenditure - Total Receipts. A high fiscal deficit can lead to higher borrowing and inflation.</div>
+        <div class="quiz-feedback fail">✗ Fiscal deficit is the difference between government's total spending and total income. When spending exceeds income, the government borrows to fill the gap.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('eco')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('eco',4)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="eco-lesson-5">
+      <button class="back-btn" onclick="closelesson('eco')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Rupee, Trade & Current Account</h2>
+        <p>The value of the Indian Rupee (INR) against other currencies — especially the US Dollar — has a massive impact on markets, inflation, and company earnings.</p>
+        <h3>What Moves the Rupee?</h3>
+        <ul>
+          <li><strong>Trade Deficit</strong> — India imports more than it exports → more demand for USD → INR weakens</li>
+          <li><strong>FII Flows</strong> — Foreign investors buying Indian stocks/bonds → USD inflows → INR strengthens</li>
+          <li><strong>Oil Prices</strong> — India imports ~85% of its oil. Higher oil = more USD outflow = weaker rupee</li>
+          <li><strong>RBI Intervention</strong> — RBI can sell dollars from its forex reserves to support the rupee</li>
+          <li><strong>US Fed Policy</strong> — When the US raises rates, money flows back to USA → rupee weakens</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">$620B</div><div class="lbl">Forex Reserves</div></div>
+          <div class="stat-box"><div class="val">-$250B</div><div class="lbl">Trade Deficit</div></div>
+          <div class="stat-box"><div class="val">83.4</div><div class="lbl">INR per USD</div></div>
+          <div class="stat-box"><div class="val">~$50B</div><div class="lbl">IT Exports</div></div>
+        </div>
+        <div class="highlight-box">
+          <p>💹 <strong>Investor Tip:</strong> A weaker rupee is good for IT companies (they earn in USD) and bad for importers (like oil companies, airlines). A stronger rupee hurts exporters but helps companies that import raw materials.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">Which of these benefits when the Indian Rupee weakens against the US Dollar?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Oil marketing companies (HPCL, BPCL)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Airlines (IndiGo, Air India)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">IT companies (TCS, Infosys)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Import-heavy manufacturers</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! IT companies earn revenues in USD. When rupee weakens, they earn more rupees for the same USD revenue — boosting their profits.</div>
+        <div class="quiz-feedback fail">✗ IT companies (TCS, Infosys) benefit from a weaker rupee as they earn in USD — every dollar becomes more rupees.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('eco')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('eco',5)">Complete Module 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOCK MODULE -->
+  <div class="module" id="mod-stock">
+    <button class="back-btn" onclick="closeModule()">← Back to Overview</button>
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(34,197,94,0.15)">📈</div>
+      <div>
+        <div class="module-title">Stock Market</div>
+        <div class="module-desc">How Indian stock markets work, from basics to investing strategies</div>
+      </div>
+    </div>
+
+    <div id="stock-lessons" class="lessons-list">
+      <div class="lesson-card" id="stock-l1" onclick="openLesson('stock',1)"><div class="lesson-num">01</div><div class="lesson-info"><div class="lesson-title">BSE, NSE & SEBI — The Big Three</div><div class="lesson-meta">Beginner · ~7 min read</div><div class="lesson-tags"><span class="tag">BSE</span><span class="tag">NSE</span><span class="tag">SEBI</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="stock-l2" onclick="openLesson('stock',2)"><div class="lesson-num">02</div><div class="lesson-info"><div class="lesson-title">How Shares & Ownership Work</div><div class="lesson-meta">Beginner · ~8 min read</div><div class="lesson-tags"><span class="tag">Shares</span><span class="tag">Dividends</span><span class="tag">Ownership</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="stock-l3" onclick="openLesson('stock',3)"><div class="lesson-num">03</div><div class="lesson-info"><div class="lesson-title">SENSEX & NIFTY — Reading Indices</div><div class="lesson-meta">Beginner · ~6 min read</div><div class="lesson-tags"><span class="tag">Index</span><span class="tag">Sensex</span><span class="tag">Nifty</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="stock-l4" onclick="openLesson('stock',4)"><div class="lesson-num">04</div><div class="lesson-info"><div class="lesson-title">IPOs — When Companies Go Public</div><div class="lesson-meta">Intermediate · ~8 min read</div><div class="lesson-tags"><span class="tag">IPO</span><span class="tag">Listing</span><span class="tag">Allotment</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="stock-l5" onclick="openLesson('stock',5)"><div class="lesson-num">05</div><div class="lesson-info"><div class="lesson-title">Fundamental vs Technical Analysis</div><div class="lesson-meta">Intermediate · ~10 min read</div><div class="lesson-tags"><span class="tag">P/E Ratio</span><span class="tag">Charts</span><span class="tag">EPS</span></div></div><div class="lesson-arrow">›</div></div>
+    </div>
+
+    <div class="lesson-view" id="stock-lesson-1">
+      <button class="back-btn" onclick="closelesson('stock')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>BSE, NSE & SEBI — The Big Three</h2>
+        <p>The Indian stock market ecosystem has three key players: two stock exchanges where trading happens, and one regulator that ensures fair play.</p>
+        <h3>BSE — Bombay Stock Exchange</h3>
+        <ul>
+          <li>Asia's oldest stock exchange, founded in 1875</li>
+          <li>Located on Dalal Street, Mumbai</li>
+          <li>Over 5,500 companies listed</li>
+          <li>Benchmark index: <strong>SENSEX</strong> (30 companies)</li>
+        </ul>
+        <h3>NSE — National Stock Exchange</h3>
+        <ul>
+          <li>Founded in 1992, became India's largest exchange by volume</li>
+          <li>Introduced screen-based electronic trading in India</li>
+          <li>Benchmark index: <strong>NIFTY 50</strong> (50 companies)</li>
+          <li>Handles ~90% of India's derivatives (F&O) trading</li>
+        </ul>
+        <h3>SEBI — Securities and Exchange Board of India</h3>
+        <p>SEBI is the regulator — like a police force for the markets. It protects investors, regulates exchanges, and ensures fair practices.</p>
+        <ul>
+          <li>Established in 1988, given statutory powers in 1992</li>
+          <li>Regulates mutual funds, brokers, exchanges, FIIs, and listed companies</li>
+          <li>Investigates insider trading, market manipulation, and fraud</li>
+        </ul>
+        <div class="highlight-box">
+          <p>🏦 <strong>To Start Investing:</strong> You need a <strong>Demat Account</strong> (holds your shares electronically) and a <strong>Trading Account</strong> (to buy/sell). Open both with SEBI-registered brokers like Zerodha, Groww, or Upstox.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">What does SEBI primarily do?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Run the Bombay Stock Exchange</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Print Indian currency notes</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Regulate and protect investors in Indian securities markets</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Set the repo rate for India</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! SEBI is the regulatory body that governs India's securities markets — protecting investors and ensuring fair, transparent market operations.</div>
+        <div class="quiz-feedback fail">✗ SEBI is the Securities and Exchange Board of India — it regulates the markets, protects investors, and ensures fair trading. RBI sets repo rates.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('stock')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('stock',1)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="stock-lesson-2">
+      <button class="back-btn" onclick="closelesson('stock')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>How Shares & Ownership Work</h2>
+        <p>A <strong>share</strong> (or stock) represents a small unit of ownership in a company. If Reliance Industries has 676 crore shares and you own 100, you own 100/676,00,00,000 of Reliance — a tiny owner of one of India's largest companies.</p>
+        <h3>Why Companies Issue Shares</h3>
+        <ul>
+          <li>To raise money for expansion without taking a loan</li>
+          <li>In exchange, they give investors a piece of ownership</li>
+          <li>Shareholders can profit if the company grows (capital gains) and from dividends</li>
+        </ul>
+        <h3>How You Make Money in Stocks</h3>
+        <ul>
+          <li><strong>Capital Appreciation</strong> — Buy at ₹100, sell at ₹150 = ₹50 profit per share</li>
+          <li><strong>Dividends</strong> — Company distributes profits to shareholders (e.g., ₹5 per share per year)</li>
+          <li><strong>Bonus Shares</strong> — Company gives extra shares free (e.g., 1:1 bonus = you get 1 extra for every 1 held)</li>
+        </ul>
+        <div class="highlight-box">
+          <p>📊 <strong>Market Cap</strong> = Share Price × Total Shares Outstanding. This is how we measure company size. Reliance (₹20L crore+) is India's largest by market cap. Companies are classified as Large Cap (&gt;₹20,000 Cr), Mid Cap (₹5,000–₹20,000 Cr), or Small Cap (&lt;₹5,000 Cr).</p>
+        </div>
+        <h3>Taxes on Stock Returns</h3>
+        <ul>
+          <li><strong>STCG</strong> (Short Term Capital Gain — held &lt;1 year): 20% tax</li>
+          <li><strong>LTCG</strong> (Long Term Capital Gain — held &gt;1 year): 12.5% tax above ₹1.25L per year</li>
+          <li><strong>Dividend</strong>: Taxed as per your income tax slab</li>
+        </ul>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">If you sell shares after 2 years for a profit of ₹2,00,000, what is your taxable LTCG?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">₹2,00,000 (full amount)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">₹75,000 (₹2L minus ₹1.25L exemption)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Zero — LTCG is always tax-free</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">₹1,00,000</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! LTCG over ₹1.25L is taxable. ₹2L - ₹1.25L = ₹75,000 is taxable at 12.5%.</div>
+        <div class="quiz-feedback fail">✗ LTCG has an annual exemption of ₹1.25L. So ₹2L - ₹1.25L = ₹75,000 is taxable at 12.5%.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('stock')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('stock',2)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="stock-lesson-3">
+      <button class="back-btn" onclick="closelesson('stock')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>SENSEX & NIFTY — Reading Indices</h2>
+        <p>A stock market index is like a thermometer for the market. It tracks the performance of a selected basket of stocks to represent the overall market.</p>
+        <h3>SENSEX (S&P BSE Sensex)</h3>
+        <ul>
+          <li>Tracks the 30 largest companies on BSE by market cap</li>
+          <li>Includes Reliance, TCS, HDFC Bank, Infosys, ICICI Bank, etc.</li>
+          <li>Base year: 1978–79, Base value: 100</li>
+          <li>Current value: ~82,000 — meaning the market has grown 820x since 1979!</li>
+        </ul>
+        <h3>NIFTY 50</h3>
+        <ul>
+          <li>Tracks 50 companies across 13 sectors on NSE</li>
+          <li>More diversified than SENSEX; better represents the broad economy</li>
+          <li>Includes same blue-chip companies plus more mid-sized leaders</li>
+          <li>Base year: 1995, Base value: 1,000</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">30</div><div class="lbl">SENSEX Stocks</div></div>
+          <div class="stat-box"><div class="val">50</div><div class="lbl">NIFTY Stocks</div></div>
+          <div class="stat-box"><div class="val">15%</div><div class="lbl">Avg Annual Return (20yr)</div></div>
+          <div class="stat-box"><div class="val">₹1L→₹16L</div><div class="lbl">₹1L in NIFTY 20yrs ago</div></div>
+        </div>
+        <div class="highlight-box">
+          <p>📈 <strong>Other Key Indices:</strong> NIFTY Bank (banking stocks), NIFTY IT, NIFTY Midcap 150, NIFTY Smallcap 250, NIFTY Auto. Each sector has its own index — useful for tracking sector-level performance.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">The SENSEX started at a base value of 100 in 1979 and is now at ~82,000. What does this mean?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">The 30 companies together are worth 82,000 crore rupees</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">The market has grown ~820 times in value since 1979</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">You need ₹82,000 to invest in the index</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">There are 82,000 companies on BSE</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! The index is a relative measure. Starting at 100, reaching 82,000 means 820x growth — an impressive long-term story for Indian equities.</div>
+        <div class="quiz-feedback fail">✗ Index values are relative. Starting at 100 and reaching 82,000 means the basket of 30 stocks has collectively grown ~820 times in value.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('stock')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('stock',3)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="stock-lesson-4">
+      <button class="back-btn" onclick="closelesson('stock')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>IPOs — When Companies Go Public</h2>
+        <p>An <strong>Initial Public Offering (IPO)</strong> is when a private company offers its shares to the public for the first time. It's the company's debut on the stock exchange.</p>
+        <h3>Why Companies Launch IPOs</h3>
+        <ul>
+          <li>Raise capital for expansion, debt repayment, or acquisitions</li>
+          <li>Allow early investors (PE/VC) to exit and realise returns</li>
+          <li>Increase brand credibility and public awareness</li>
+        </ul>
+        <h3>IPO Process in India</h3>
+        <ul>
+          <li><strong>DRHP Filed</strong> — Company files Draft Red Herring Prospectus with SEBI</li>
+          <li><strong>SEBI Approval</strong> — SEBI reviews and approves the prospectus</li>
+          <li><strong>Price Band Set</strong> — Company sets a range (e.g., ₹450–₹480 per share)</li>
+          <li><strong>Subscription Period</strong> — Usually 3 days; investors apply via UPI or ASBA</li>
+          <li><strong>Allotment</strong> — If oversubscribed, allotment is by lottery (retail investors)</li>
+          <li><strong>Listing Day</strong> — Shares list on BSE/NSE; price can jump or fall</li>
+        </ul>
+        <div class="highlight-box">
+          <p>💡 <strong>Key Tip:</strong> India has a strong IPO market. LIC, Paytm, Nykaa, Zomato, IRCTC were major recent IPOs. Retail investors get a minimum lot size (usually worth ~₹14,000–₹15,000) at cut-off price. High demand IPOs get heavily oversubscribed — allotment is then by lottery.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">In an oversubscribed IPO, how are shares allotted to retail investors?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">First come, first served basis</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Highest bidder gets priority</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">By computerised lottery</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Proportional to amount applied</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! SEBI mandates that in oversubscribed IPOs, retail allotment is done by computerised lucky draw — ensuring fairness.</div>
+        <div class="quiz-feedback fail">✗ In oversubscribed IPOs, SEBI mandates a fair computerised lottery system for retail investors rather than first-come-first-served.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('stock')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('stock',4)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="stock-lesson-5">
+      <button class="back-btn" onclick="closelesson('stock')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Fundamental vs Technical Analysis</h2>
+        <p>There are two main schools of thought for analysing stocks. Most serious investors use both.</p>
+        <h3>Fundamental Analysis — "Is this business good?"</h3>
+        <p>Looks at a company's financial health, management quality, and business model.</p>
+        <ul>
+          <li><strong>P/E Ratio</strong> (Price-to-Earnings) — How much you pay for ₹1 of earnings. P/E of 20 means the stock costs 20x its annual earnings. Lower P/E = cheaper (but check sector averages).</li>
+          <li><strong>EPS</strong> (Earnings Per Share) — Company's profit ÷ total shares. Rising EPS = growing profits.</li>
+          <li><strong>ROE</strong> (Return on Equity) — How efficiently management uses shareholders' money. >15% is generally good.</li>
+          <li><strong>Debt-to-Equity</strong> — How much debt vs equity. High debt = risky; sectors like infra tolerate more debt.</li>
+          <li><strong>Revenue Growth</strong> — Consistent 15–20% revenue growth signals a healthy business.</li>
+        </ul>
+        <h3>Technical Analysis — "Is this a good time to buy?"</h3>
+        <p>Looks at price charts and volume to predict future price movements. Used more by traders.</p>
+        <ul>
+          <li><strong>Support & Resistance</strong> — Price levels where stocks tend to bounce or reverse</li>
+          <li><strong>Moving Averages (MA)</strong> — 50-day MA and 200-day MA to spot trends</li>
+          <li><strong>RSI</strong> (Relative Strength Index) — >70 = overbought, &lt;30 = oversold</li>
+          <li><strong>Volume</strong> — Rising price + rising volume = strong trend confirmation</li>
+        </ul>
+        <div class="highlight-box">
+          <p>🧠 <strong>Warren Buffett Approach:</strong> Buy great businesses (FA) at fair prices and hold long term. Short-term traders use TA for entry/exit timing. For beginners, focus on FA — understand what you're buying before worrying about charts.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">A stock has a P/E ratio of 8 compared to the sector average of 25. What might this indicate?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">The stock may be undervalued relative to its sector peers</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">The stock is definitely a great buy immediately</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">The company is earning 8 times its stock price</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">You should avoid it since a low P/E is always bad</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! A P/E below sector average could mean undervaluation. But always investigate why — it could also signal poor growth prospects or hidden problems.</div>
+        <div class="quiz-feedback fail">✗ A P/E below sector average suggests potential undervaluation, but always dig deeper — it could also signal slow growth or underlying issues.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('stock')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('stock',5)">Complete Module 🎉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MF MODULE -->
+  <div class="module" id="mod-mf">
+    <button class="back-btn" onclick="closeModule()">← Back to Overview</button>
+    <div class="module-header">
+      <div class="module-icon" style="background:rgba(59,130,246,0.15)">💼</div>
+      <div>
+        <div class="module-title">Mutual Funds</div>
+        <div class="module-desc">The smart, simple way for most Indians to invest in the markets</div>
+      </div>
+    </div>
+
+    <div id="mf-lessons" class="lessons-list">
+      <div class="lesson-card" id="mf-l1" onclick="openLesson('mf',1)"><div class="lesson-num">01</div><div class="lesson-info"><div class="lesson-title">What is a Mutual Fund?</div><div class="lesson-meta">Beginner · ~6 min read</div><div class="lesson-tags"><span class="tag">MF Basics</span><span class="tag">AMC</span><span class="tag">NAV</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="mf-l2" onclick="openLesson('mf',2)"><div class="lesson-num">02</div><div class="lesson-info"><div class="lesson-title">Types of Mutual Funds</div><div class="lesson-meta">Beginner · ~9 min read</div><div class="lesson-tags"><span class="tag">Equity</span><span class="tag">Debt</span><span class="tag">Hybrid</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="mf-l3" onclick="openLesson('mf',3)"><div class="lesson-num">03</div><div class="lesson-info"><div class="lesson-title">SIP vs Lumpsum — Which is Better?</div><div class="lesson-meta">Beginner · ~7 min read</div><div class="lesson-tags"><span class="tag">SIP</span><span class="tag">Lumpsum</span><span class="tag">Rupee Cost</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="mf-l4" onclick="openLesson('mf',4)"><div class="lesson-num">04</div><div class="lesson-info"><div class="lesson-title">Expense Ratio, NAV & Returns</div><div class="lesson-meta">Intermediate · ~8 min read</div><div class="lesson-tags"><span class="tag">Expense Ratio</span><span class="tag">CAGR</span><span class="tag">Direct vs Regular</span></div></div><div class="lesson-arrow">›</div></div>
+      <div class="lesson-card" id="mf-l5" onclick="openLesson('mf',5)"><div class="lesson-num">05</div><div class="lesson-info"><div class="lesson-title">Taxes & Picking the Right Fund</div><div class="lesson-meta">Intermediate · ~9 min read</div><div class="lesson-tags"><span class="tag">ELSS</span><span class="tag">Tax</span><span class="tag">Fund Selection</span></div></div><div class="lesson-arrow">›</div></div>
+    </div>
+
+    <div class="lesson-view" id="mf-lesson-1">
+      <button class="back-btn" onclick="closelesson('mf')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>What is a Mutual Fund?</h2>
+        <p>A <strong>Mutual Fund</strong> pools money from thousands of investors and invests it in a diversified portfolio of stocks, bonds, or other assets. A professional fund manager makes the investment decisions.</p>
+        <p>Think of it this way: instead of buying one stock, you pool money with 10,000 other investors and collectively own a basket of 50–100 stocks. Risk is spread; expertise is hired.</p>
+        <h3>Key Participants</h3>
+        <ul>
+          <li><strong>AMC</strong> (Asset Management Company) — The company that manages the fund (e.g., HDFC AMC, SBI Mutual Fund, Mirae Asset)</li>
+          <li><strong>Fund Manager</strong> — Professional who decides what to buy/sell in the fund</li>
+          <li><strong>Trustee</strong> — Ensures the AMC operates in investors' interest</li>
+          <li><strong>SEBI</strong> — Regulates all mutual funds in India</li>
+        </ul>
+        <h3>NAV — Net Asset Value</h3>
+        <p>NAV is the per-unit price of a mutual fund, calculated daily. If a fund has assets worth ₹100 crore and 10 crore units, NAV = ₹10. As fund assets grow, NAV rises.</p>
+        <div class="highlight-box">
+          <p>✅ <strong>Why MFs for Beginners:</strong> You don't need to pick stocks. From just ₹500/month via SIP, you can start investing in a professionally managed, diversified portfolio. India has 4.5+ crore SIP accounts — the MF revolution is real.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">If a fund has total assets of ₹500 crore and 50 crore units outstanding, what is the NAV?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">₹500</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">₹10</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">₹50</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">₹100</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! NAV = Total Assets ÷ Total Units = ₹500Cr ÷ 50Cr = ₹10 per unit.</div>
+        <div class="quiz-feedback fail">✗ NAV = Total Assets ÷ Total Units = ₹500 crore ÷ 50 crore units = ₹10 per unit.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('mf')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('mf',1)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="mf-lesson-2">
+      <button class="back-btn" onclick="closelesson('mf')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Types of Mutual Funds</h2>
+        <h3>By Asset Class</h3>
+        <ul>
+          <li><strong>Equity Funds</strong> — Invest primarily in stocks. High risk, high reward. Best for 5+ year horizon. (e.g., Large Cap, Mid Cap, Small Cap, Flexi Cap funds)</li>
+          <li><strong>Debt Funds</strong> — Invest in bonds, government securities. Lower risk, stable returns (7–9%). Good for 1–3 year goals. (e.g., Liquid funds, Short Duration funds)</li>
+          <li><strong>Hybrid Funds</strong> — Mix of equity and debt. Balanced Advantage Funds adjust allocation dynamically based on market valuations.</li>
+          <li><strong>Index Funds</strong> — Passively track an index like NIFTY 50. Very low cost, no active management. Warren Buffett recommends for most people.</li>
+          <li><strong>ELSS</strong> — Equity Linked Savings Scheme. Invests in equity, offers ₹1.5L tax deduction under 80C. 3-year lock-in.</li>
+        </ul>
+        <div class="stat-grid">
+          <div class="stat-box"><div class="val">12–15%</div><div class="lbl">Equity Fund (avg 10yr)</div></div>
+          <div class="stat-box"><div class="val">7–9%</div><div class="lbl">Debt Fund (avg)</div></div>
+          <div class="stat-box"><div class="val">10–12%</div><div class="lbl">Hybrid Fund (avg)</div></div>
+          <div class="stat-box"><div class="val">0.1–0.5%</div><div class="lbl">Index Fund (expense ratio)</div></div>
+        </div>
+        <div class="highlight-box">
+          <p>🎯 <strong>Simple Rule:</strong> For short-term goals (&lt;3 years) → Debt/Liquid funds. For medium-term (3–5 years) → Hybrid funds. For long-term (5+ years) → Equity or Index funds. The longer you stay invested, the lower your risk.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">Which fund type both saves tax AND invests in equity markets, but has a 3-year lock-in?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Liquid Fund</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Balanced Advantage Fund</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">ELSS (Equity Linked Savings Scheme)</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Index Fund</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! ELSS funds invest in equity and provide ₹1.5L tax deduction under Section 80C of the Income Tax Act, with a mandatory 3-year lock-in period.</div>
+        <div class="quiz-feedback fail">✗ ELSS (Equity Linked Savings Scheme) is the correct answer. It invests in stocks, provides tax benefits under 80C, and has a 3-year lock-in.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('mf')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('mf',2)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="mf-lesson-3">
+      <button class="back-btn" onclick="closelesson('mf')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>SIP vs Lumpsum — Which is Better?</h2>
+        <p><strong>SIP (Systematic Investment Plan)</strong> means investing a fixed amount every month (e.g., ₹5,000/month). <strong>Lumpsum</strong> means investing a large amount all at once.</p>
+        <h3>Why SIP is Powerful</h3>
+        <ul>
+          <li><strong>Rupee Cost Averaging</strong> — When markets fall, your fixed amount buys more units. When markets rise, you buy fewer. Over time, your average cost per unit is lower.</li>
+          <li><strong>Discipline</strong> — Automatic monthly investment removes emotion from investing</li>
+          <li><strong>Start Small</strong> — Minimum SIP is ₹500/month on most platforms</li>
+          <li><strong>Power of Compounding</strong> — ₹5,000/month for 20 years at 12% = ₹49 lakhs!</li>
+        </ul>
+        <div class="highlight-box">
+          <p>📊 <strong>SIP Calculator Example:</strong><br>Monthly SIP: ₹10,000 | Duration: 15 years | Expected Return: 12%<br>Amount Invested: ₹18 lakh | Estimated Returns: ₹32 lakh | <strong>Total: ₹50 lakh</strong></p>
+        </div>
+        <h3>When Lumpsum Works Better</h3>
+        <ul>
+          <li>When markets have just corrected sharply (30%+ fall) — buying in lumpsum captures the bounce</li>
+          <li>When you have a large windfall (bonus, inheritance)</li>
+          <li>For debt funds — where market timing matters less</li>
+        </ul>
+        <p>Most advisors suggest: <strong>SIP for equity funds + Lumpsum after major market corrections</strong>.</p>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">What is "Rupee Cost Averaging" in the context of SIP?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Averaging your INR/USD exchange rate</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Buying more units when prices fall and fewer when prices rise, lowering average cost</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Keeping your portfolio 50% in rupee assets at all times</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Adjusting SIP amount based on inflation</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! With a fixed SIP, the same amount buys more units when prices are low and fewer when high — naturally averaging down your cost over time.</div>
+        <div class="quiz-feedback fail">✗ Rupee Cost Averaging means your fixed SIP amount buys more units when prices fall and fewer when they rise — automatically reducing your average cost per unit.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('mf')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('mf',3)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="mf-lesson-4">
+      <button class="back-btn" onclick="closelesson('mf')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Expense Ratio, NAV & Returns</h2>
+        <p>Understanding these numbers helps you pick funds that actually keep more money in your pocket.</p>
+        <h3>Expense Ratio</h3>
+        <p>This is the annual fee charged by the AMC for managing your money — expressed as a % of your investment. A 1% expense ratio on ₹1 lakh = ₹1,000/year deducted automatically.</p>
+        <ul>
+          <li><strong>Index Funds</strong>: 0.05%–0.2% (cheapest)</li>
+          <li><strong>Active Large Cap Equity Funds</strong>: 0.5%–1.5%</li>
+          <li><strong>Active Mid/Small Cap Funds</strong>: 1%–2%</li>
+          <li>SEBI caps: max 2.25% for equity, 2% for debt</li>
+        </ul>
+        <div class="highlight-box">
+          <p>💸 <strong>Direct vs Regular Plans:</strong> Regular plans are sold through agents/distributors — they earn a commission, adding ~0.5–1% to your expense ratio. Direct plans (bought directly from AMC or apps like Groww/Coin) have no commission — saving you lakhs over 20 years!</p>
+        </div>
+        <h3>Understanding CAGR (Returns)</h3>
+        <p>CAGR = Compound Annual Growth Rate. It's the smoothed annual return. A 15% CAGR over 5 years means ₹1 lakh grew to ₹2.01 lakh — not that it gained exactly 15% every year.</p>
+        <ul>
+          <li>Always compare funds over 5–10 year CAGR, not just 1 year</li>
+          <li>Compare against the benchmark index (e.g., a Large Cap fund vs NIFTY 50)</li>
+          <li>Alpha = Fund return − Benchmark return. Positive alpha means the manager added value.</li>
+        </ul>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">Why should most investors prefer Direct Plans over Regular Plans in mutual funds?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Direct Plans are managed by better fund managers</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Direct Plans invest in different stocks than Regular Plans</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Direct Plans have lower expense ratios since there's no distributor commission</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">SEBI mandates Direct Plans give higher returns</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Correct! Direct Plans have no distributor commission → lower expense ratio → more of your money stays invested and compounds. The same fund, just cheaper!</div>
+        <div class="quiz-feedback fail">✗ Direct Plans are the same fund as Regular, but without the distributor commission. This means a lower expense ratio and more of your returns go to you, not the middleman.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('mf')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('mf',4)">Mark Complete & Next →</button>
+      </div>
+    </div>
+
+    <div class="lesson-view" id="mf-lesson-5">
+      <button class="back-btn" onclick="closelesson('mf')">← Back to Lessons</button>
+      <div class="lesson-content">
+        <h2>Taxes & Picking the Right Fund</h2>
+        <h3>Taxation on Mutual Funds (2024 Rules)</h3>
+        <ul>
+          <li><strong>Equity Funds — STCG</strong> (held &lt;1 year): 20%</li>
+          <li><strong>Equity Funds — LTCG</strong> (held &gt;1 year): 12.5% above ₹1.25L/year</li>
+          <li><strong>Debt Funds</strong>: Taxed as per your income slab (both STCG and LTCG after 2023 budget change)</li>
+          <li><strong>ELSS</strong>: LTCG rules apply, but you also save tax on investment under 80C</li>
+          <li><strong>Dividends</strong>: Taxed at your income slab in your hands</li>
+        </ul>
+        <h3>How to Pick the Right Fund</h3>
+        <ul>
+          <li><strong>Step 1 — Know your goal:</strong> Retirement (15+ yrs), house (5–7 yrs), child education (10 yrs)?</li>
+          <li><strong>Step 2 — Know your risk tolerance:</strong> Can you handle 30–40% drops without panic selling?</li>
+          <li><strong>Step 3 — Choose category:</strong> Equity for long term, Debt for short term, Hybrid for medium</li>
+          <li><strong>Step 4 — Compare within category:</strong> 5-year CAGR, expense ratio, fund size (AUM), fund manager track record</li>
+          <li><strong>Step 5 — Go Direct:</strong> Use Zerodha Coin, Groww, or AMC website directly</li>
+        </ul>
+        <div class="highlight-box">
+          <p>🏆 <strong>The Beginner's Portfolio:</strong> Start simple — 60% in a NIFTY 50 Index Fund + 20% in a Midcap Index Fund + 20% in a Short Duration Debt Fund. Review once a year. Don't over-complicate it. Time in market beats timing the market.</p>
+        </div>
+      </div>
+      <div class="quiz-box">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.1em">Quick Check</div>
+        <div class="quiz-q">You have a 15-year goal (retirement). Which fund category is most suitable?</div>
+        <div class="quiz-opts">
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Liquid Fund</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Short Duration Debt Fund</button>
+          <button class="quiz-opt" onclick="checkQ(this,'wrong')">Fixed Maturity Plan</button>
+          <button class="quiz-opt" onclick="checkQ(this,'correct')">Equity Fund (e.g., Flexi Cap or NIFTY Index Fund)</button>
+        </div>
+        <div class="quiz-feedback ok">✓ Excellent! For 15-year goals, equity funds are ideal. Volatility averages out over long periods and equity has historically delivered the best inflation-beating returns.</div>
+        <div class="quiz-feedback fail">✗ For a 15-year goal, equity funds are the right choice. Over long periods, market volatility smooths out, and equity delivers the best real returns.</div>
+      </div>
+      <div class="lesson-nav">
+        <button class="btn-prev-lesson" onclick="closelesson('mf')">← Back to list</button>
+        <button class="btn-next" onclick="completeLesson('mf',5)">🎓 Complete All Modules!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOSSARY -->
+  <div class="module" id="mod-glossary">
+    <button class="back-btn" onclick="closeModule()">← Back to Overview</button>
+    <div style="margin-bottom:2rem">
+      <div class="section-label">Reference</div>
+      <div class="section-title">Finance Glossary</div>
+      <p class="section-sub">Key terms from all three modules in one place.</p>
+    </div>
+    <div class="glossary-grid">
+      <div class="gloss-card"><div class="gloss-term">GDP</div><div class="gloss-def">Gross Domestic Product — total value of goods and services produced in India in a year.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Repo Rate</div><div class="gloss-def">Rate at which RBI lends to commercial banks; key tool to control inflation and money supply.</div></div>
+      <div class="gloss-card"><div class="gloss-term">SENSEX</div><div class="gloss-def">BSE's benchmark index tracking 30 large-cap Indian companies. Started at base 100 in 1979.</div></div>
+      <div class="gloss-card"><div class="gloss-term">NIFTY 50</div><div class="gloss-def">NSE's benchmark index tracking 50 blue-chip companies across 13 sectors.</div></div>
+      <div class="gloss-card"><div class="gloss-term">NAV</div><div class="gloss-def">Net Asset Value — per-unit price of a mutual fund, calculated daily after market close.</div></div>
+      <div class="gloss-card"><div class="gloss-term">SIP</div><div class="gloss-def">Systematic Investment Plan — fixed recurring investment in a mutual fund (monthly, weekly).</div></div>
+      <div class="gloss-card"><div class="gloss-term">SEBI</div><div class="gloss-def">Securities & Exchange Board of India — regulates stock markets, brokers, and mutual funds.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Demat Account</div><div class="gloss-def">Electronic account that holds your shares and mutual fund units in digital form.</div></div>
+      <div class="gloss-card"><div class="gloss-term">P/E Ratio</div><div class="gloss-def">Price-to-Earnings ratio — how much investors pay for ₹1 of a company's annual earnings.</div></div>
+      <div class="gloss-card"><div class="gloss-term">LTCG</div><div class="gloss-def">Long Term Capital Gain — profit from selling equity held >1 year. Taxed at 12.5% above ₹1.25L.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Expense Ratio</div><div class="gloss-def">Annual fee charged by an AMC to manage a mutual fund, expressed as % of invested amount.</div></div>
+      <div class="gloss-card"><div class="gloss-term">ELSS</div><div class="gloss-def">Equity Linked Savings Scheme — equity MF with tax deduction under 80C; 3-year lock-in.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Fiscal Deficit</div><div class="gloss-def">Shortfall when government expenditure exceeds total revenue. Covered by borrowing.</div></div>
+      <div class="gloss-card"><div class="gloss-term">CPI</div><div class="gloss-def">Consumer Price Index — measures retail inflation; RBI's official inflation target is 4% ±2%.</div></div>
+      <div class="gloss-card"><div class="gloss-term">IPO</div><div class="gloss-def">Initial Public Offering — first time a company offers shares to the public on stock exchanges.</div></div>
+      <div class="gloss-card"><div class="gloss-term">CAGR</div><div class="gloss-def">Compound Annual Growth Rate — smoothed annualised return; key metric for comparing MF performance.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Market Cap</div><div class="gloss-def">Market Capitalisation = Share Price × Total Shares. Measures a company's total market value.</div></div>
+      <div class="gloss-card"><div class="gloss-term">Alpha</div><div class="gloss-def">Fund return minus benchmark return. Positive alpha means the fund manager added value.</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV for Glossary -->
+<div style="text-align:center;padding:1rem 2rem 3rem;display:none" id="glossary-btn-wrap">
+  <button class="btn-ghost" onclick="openGlossary()">📖 View Glossary & Key Terms</button>
+</div>
+
+<div style="text-align:center;padding:1rem 2rem 3rem" id="home-glossary-btn">
+  <button class="btn-ghost" onclick="openGlossary()">📖 Glossary & Key Terms</button>
+</div>
+
+<script>
+const progress = { eco: [], stock: [], mf: [] };
+
+function startLearning() {
+  document.getElementById('pathSection').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => animateBars(), 300);
+}
+
+function scrollToPath() {
+  document.getElementById('pathSection').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => animateBars(), 300);
+}
+
+function animateBars() {
+  document.querySelectorAll('.path-bar').forEach(b => {
+    b.style.width = '0%';
+  });
+}
+
+function openModule(mod) {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.getElementById('mod-' + mod).classList.add('active');
+  document.getElementById('pathSection').style.display = 'none';
+  document.getElementById('home-glossary-btn').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function closeModule() {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.getElementById('pathSection').style.display = 'block';
+  document.getElementById('home-glossary-btn').style.display = 'block';
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openLesson(mod, num) {
+  document.getElementById(mod + '-lessons').style.display = 'none';
+  document.getElementById(mod + '-lesson-' + num).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // animate bars in lesson
+  setTimeout(() => {
+    document.querySelectorAll('#gdp-chart .bar').forEach(bar => {
+      const h = bar.getAttribute('data-h') || '70%';
+      bar.style.height = h;
+    });
+  }, 300);
+}
+
+function closelesson(mod) {
+  document.querySelectorAll('.lesson-view').forEach(v => v.classList.remove('active'));
+  document.getElementById(mod + '-lessons').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function completeLesson(mod, num) {
+  if (!progress[mod].includes(num)) progress[mod].push(num);
+  // mark done
+  const card = document.getElementById(mod + '-l' + num);
+  if (card) {
+    card.classList.add('done');
+    card.querySelector('.lesson-num').textContent = '✓';
+  }
+  if (num < 5) {
+    closelesson(mod);
+    setTimeout(() => openLesson(mod, num + 1), 100);
+  } else {
+    closelesson(mod);
+    setTimeout(() => closeModule(), 300);
+  }
+}
+
+function updateProgress() {
+  ['eco','stock','mf'].forEach(mod => {
+    const done = progress[mod].length;
+    const pct = (done / 5) * 100;
+    const bar = document.querySelector('.' + mod + '-bar');
+    if (bar) bar.style.width = pct + '%';
+    const txt = document.getElementById(mod + '-progress-text');
+    if (txt) txt.textContent = done + ' / 5 lessons';
+  });
+}
+
+function checkQ(btn, result) {
+  const opts = btn.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  btn.classList.add(result);
+  const feedbacks = btn.closest('.quiz-box').querySelectorAll('.quiz-feedback');
+  if (result === 'correct') {
+    feedbacks[0].classList.add('show');
+  } else {
+    feedbacks[1].classList.add('show');
+    // find and highlight correct
+    opts.forEach(o => {
+      if (o.getAttribute('onclick').includes("'correct'")) o.classList.add('correct');
+    });
+  }
+}
+
+function openGlossary() {
+  document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+  document.getElementById('mod-glossary').classList.add('active');
+  document.getElementById('pathSection').style.display = 'none';
+  document.getElementById('home-glossary-btn').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
